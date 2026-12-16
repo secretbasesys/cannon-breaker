@@ -3643,7 +3643,7 @@ b { font-weight: 700; }
       card.style.width = cw + 'px';
       card.style.height = Math.round(cw * 1.18) + 'px';
       const src = (CB.ASSETS && CB.ASSETS[a.icon]) || '';
-      card.innerHTML = '<span class="ammo-idx">' + (i + 1) + '</span><img src="' + src + '" alt=""><span class="ammo-name">' + a.name + '</span>';
+      card.innerHTML = '<span class="ammo-idx">' + (i + 1) + '</span><img src="' + src + '" alt=""><span class="ammo-name">' + (a.short || a.name) + '</span>';
       card.onclick = () => {
         if (E.run.state !== 'aim') return;
         E.run.selected = i;
