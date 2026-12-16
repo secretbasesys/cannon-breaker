@@ -542,23 +542,23 @@ b { font-weight: 700; }
   const AMMO = (CB.AMMO = {
     iron: {
       key: 'iron', name: '철구', r: 14, density: 60, power: 62, speed: 1.0, rest: 0.24, friction: 0.5,
-      icon: 'ammo_iron', desc: '균형 잡힌 기본 포탄. 성벽을 두 번 때리면 돌이 갈라집니다.',
+      icon: 'ammo_iron', short: '철구', desc: '균형 잡힌 기본 포탄. 성벽을 두 번 때리면 돌이 갈라집니다.',
     },
     scatter: {
       key: 'scatter', name: '산탄', r: 10, density: 46, power: 30, speed: 1.03, rest: 0.2, friction: 0.5,
-      icon: 'ammo_scatter', split: 3, desc: '날아가는 동안 화면을 탭하면 3발로 갈라집니다.',
+      icon: 'ammo_scatter', short: '산탄', split: 3, desc: '날아가는 동안 화면을 탭하면 3발로 갈라집니다.',
     },
     bomb: {
       key: 'bomb', name: '폭탄', r: 15, density: 55, power: 40, speed: 0.98, rest: 0.1, friction: 0.6,
-      icon: 'ammo_bomb', blast: 104, blastDmg: 92, fuse: 1.35, desc: '착탄하면 터져 주변을 통째로 무너뜨립니다.',
+      icon: 'ammo_bomb', short: '폭탄', blast: 104, blastDmg: 92, fuse: 1.35, desc: '착탄하면 터져 주변을 통째로 무너뜨립니다.',
     },
     drill: {
       key: 'drill', name: '드릴', r: 11, density: 74, power: 34, speed: 1.06, rest: 0.02, friction: 0.4,
-      icon: 'ammo_drill', pierce: 3, desc: '목재를 뚫고 곧게 파고듭니다. 돌벽에서는 멈춥니다.',
+      icon: 'ammo_drill', short: '드릴', pierce: 3, desc: '목재를 뚫고 곧게 파고듭니다. 돌벽에서는 멈춥니다.',
     },
     giant: {
       key: 'giant', name: '대형철구', r: 25, density: 105, power: 175, speed: 0.84, rest: 0.16, friction: 0.6,
-      icon: 'ammo_giant', desc: '무겁고 느리지만 한 방에 성벽을 뚫습니다.',
+      icon: 'ammo_giant', short: '대형', desc: '무겁고 느리지만 한 방에 성벽을 뚫습니다.',
     },
   });
 
@@ -2551,7 +2551,11 @@ b { font-weight: 700; }
     E.castleView = !E.castleView;
     if (E.castleView) {
       const r = E.run;
-      E.cam.ts = E.cam.ts * 1.55;
+      const vw = CB.R.vw, vh = CB.R.vh;
+      const w = Math.max(180, r.bbox.maxX - r.bbox.minX);
+      const h = Math.max(160, G - r.bbox.minY);
+      const s = Math.min(vw / (w + 80), (vh - 120) / (h + 50), E.cam.ts * 1.9);
+      E.cam.ts = s;
       E.cam.tx = (r.bbox.minX + r.bbox.maxX) / 2;
       E.cam.ty = (r.bbox.minY + G) / 2;
     } else E.setCamBase();
